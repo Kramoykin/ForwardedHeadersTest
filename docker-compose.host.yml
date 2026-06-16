@@ -1,0 +1,11 @@
+﻿services:
+  forwarded-headers-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: forwarded-headers-test
+    network_mode: host
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:5055
+      ASPNETCORE_ENVIRONMENT: Production
+    restart: unless-stopped
